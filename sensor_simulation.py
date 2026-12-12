@@ -3,7 +3,7 @@ import random
 import time
 import os
 from dotenv import load_dotenv
-from datetime import datetime
+from datetime import datetime, timezone
 from azure.iot.device import IoTHubDeviceClient, Message
 
 load_dotenv()
@@ -45,7 +45,7 @@ def generate_reading(location):
     external_temperature = location["external_temperature_c"] + random.uniform(-0.5, 0.5)
 
     return {
-        "timestamp": datetime.now().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "location": location["location"],
         "ice_thickness_cm": round(ice_thickness, 1),
         "surface_temperature_c": round(surface_temperature, 1),
