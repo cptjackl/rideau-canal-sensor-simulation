@@ -8,7 +8,7 @@ from azure.iot.device import IoTHubDeviceClient, Message
 
 load_dotenv()
 
-time_interval = 5
+time_interval = 10
 
 DOWS_LAKE_CONNECTION_STRING = os.getenv("DOWS_LAKE_CONNECTION_STRING")
 FIFTH_AVENUE_CONNECTION_STRING = os.getenv("FIFTH_AVENUE_CONNECTION_STRING")
@@ -45,7 +45,7 @@ def generate_reading(location):
     external_temperature = location["external_temperature_c"] + random.uniform(-0.5, 0.5)
 
     return {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "location": location["location"],
         "ice_thickness_cm": round(ice_thickness, 1),
         "surface_temperature_c": round(surface_temperature, 1),
@@ -67,7 +67,7 @@ def main():
     nac_client = IoTHubDeviceClient.create_from_connection_string(NAC_CONNECTION_STRING)
 
 
-    while True:
+    for _ in range(100):  # Simulate 100 readings for each location
         for location in locations.values():
             reading = generate_reading(location)
             print(json.dumps(reading))
