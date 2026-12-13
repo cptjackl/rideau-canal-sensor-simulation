@@ -67,7 +67,7 @@ def main():
     nac_client = IoTHubDeviceClient.create_from_connection_string(NAC_CONNECTION_STRING)
 
 
-    for _ in range(100):  # Simulate 100 readings for each location
+    while True:  
         for location in locations.values():
             reading = generate_reading(location)
             print(json.dumps(reading))
